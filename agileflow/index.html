@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgileFlow — прототип системы управления agile-командой</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Agile<span>Flow</span></div>
+    <input id="search" type="search" placeholder="Поиск задач…" aria-label="Поиск задач">
+    <select id="filter-assignee" aria-label="Фильтр по исполнителю"></select>
+    <select id="filter-priority" aria-label="Фильтр по приоритету">
+      <option value="">Любой приоритет</option>
+      <option value="high">Высокий</option>
+      <option value="medium">Средний</option>
+      <option value="low">Низкий</option>
+    </select>
+    <div class="spacer"></div>
+    <label class="user-box">Пользователь: <select id="current-user"></select></label>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-title">Проекты <button id="btn-add-project" title="Новый проект">+</button></div>
+      <ul id="project-list"></ul>
+      <div class="side-title">Раздел</div>
+      <nav class="nav">
+        <button data-view="board" class="active">Доска</button>
+        <button data-view="metrics">Метрики потока</button>
+      </nav>
+      <div class="side-title">Данные</div>
+      <div class="side-actions">
+        <button id="btn-export">Экспорт JSON</button>
+        <button id="btn-import">Импорт JSON</button>
+        <button id="btn-reset" class="danger">Сбросить демо-данные</button>
+      </div>
+    </aside>
+    <main id="main"></main>
+  </div>
+
+  <dialog id="task-dialog"></dialog>
+  <div id="toast" role="status"></div>
+  <input type="file" id="import-file" accept="application/json" hidden>
+
+  <script src="storage.js"></script>
+  <script src="store.js"></script>
+  <script src="ui.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
